@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>Django Cinema</title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS v5.2.1 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+</head>
+
+<body class="container mt-3">
+  <header>
+    <div class="alert alert-primary text-center display-3" role="alert">
+      DJANGO CINEMA
+    </div>
+  </header>
+  <main>
+    <div class="row justify-content-center align-items-top g-2">
+      <div class="col-4">
+        <img class="card-img-top" src="{{ funcion.pelicula.poster.url }}" alt="title">
+        <div class="card-body">
+          <div class="card-body">
+            <p>
+              {{ funcion }}
+              <br>{{ funcion.fecha }}, {{ funcion.hora }}
+              <br>Sala : {{ funcion.sala }}
+              <br>Precio : {{ funcion.precio }}
+              <br>Asientos disponibles : {{ funcion.asientos_disponibles }}
+            </p>
+          </div>
+          <div class="col">
+            <h1 class="display-4">{{ funcion }}</h1>
+            <form method="POST">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <a name="" id="" class="btn btn-danger" href="/" role="button">Cancelar</a>
+              <button type="submit" class="btn btn-primary float-end">Comprar</button>
+            </form>
+          </div>
+        </div>
+  </main>
+  <footer>
+    <!-- place footer here -->
+  </footer>
+  <div class="alert alert-dark my-3 text-center" role="alert">
+    Todos los derechos reservados
+  </div>
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous">
+    </script>
+</body>
+
+</html>
